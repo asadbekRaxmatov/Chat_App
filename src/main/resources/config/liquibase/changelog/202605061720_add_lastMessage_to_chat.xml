@@ -1,0 +1,25 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="add-lastmessage-column" author="asadbek">
+
+        <addColumn tableName="chat">
+
+            <column name="last_message_id" type="BIGINT">
+                <constraints
+                        nullable="true"
+                        unique="true"
+                        foreignKeyName="fk_chat_last_message"
+                        referencedTableName="message"
+                        referencedColumnNames="id"/>
+            </column>
+
+        </addColumn>
+
+    </changeSet>
+
+</databaseChangeLog>

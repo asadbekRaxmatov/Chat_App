@@ -1,0 +1,18 @@
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-3.8.xsd">
+
+    <include file="config/liquibase/changelog/202605051610_create_user_entity.xml" relativeToChangelogFile="false"/>
+    <include file="config/liquibase/changelog/202605051610_create_chat_entity.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/202605051615_create_message_entity.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/20260506_add_keycloak_id_to_user.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/202605061720_add_lastMessage_to_chat.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/202605061740_create_chat_users_table.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/202605071145_create_outbox_table.xml" relativeToChangelogFile="false"/>
+    <include file="/config/liquibase/changelog/202605071145_create_IdenpotencyKey_table.xml" relativeToChangelogFile="false"/>
+
+
+</databaseChangeLog>

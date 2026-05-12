@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<databaseChangeLog
+        xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:schemaLocation="
+        http://www.liquibase.org/xml/ns/dbchangelog
+        http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-4.17.xsd">
+
+    <changeSet id="create-chat-users-table" author="asadbek">
+
+        <createTable tableName="chat_users">
+
+            <column name="chat_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+            <column name="user_id" type="BIGINT">
+                <constraints nullable="false"/>
+            </column>
+
+        </createTable>
+
+        <addForeignKeyConstraint
+                baseTableName="chat_users"
+                baseColumnNames="chat_id"
+                referencedTableName="chat"
+                referencedColumnNames="id"
+                constraintName="fk_chat_users_chat"/>
+
+        <addForeignKeyConstraint
+                baseTableName="chat_users"
+                baseColumnNames="user_id"
+                referencedTableName="users"
+                referencedColumnNames="id"
+                constraintName="fk_chat_users_user"/>
+
+        <!-- Duplicate relation bo'lmasligi uchun -->
+        <addPrimaryKey
+                tableName="chat_users"
+                columnNames="chat_id, user_id"
+                constraintName="pk_chat_users"/>
+
+    </changeSet>
+
+</databaseChangeLog>
